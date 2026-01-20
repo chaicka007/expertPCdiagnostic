@@ -7,7 +7,7 @@ public class ExpertSystem {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // ===== ЛИСТЬЯ (диагнозы) =====
+        // ===== ЛИСТЬЯ (Результаты) =====
         DecisionNode checkCable =
                 new ResultNode("Требуется проверить провод питания и тумблер на блоке питания.");
 
@@ -43,9 +43,6 @@ public class ExpertSystem {
 
         DecisionNode overheat =
                 new ResultNode("Требуется чистка от пыли и замена термопасты.");
-
-        DecisionNode psuFailure =
-                new ResultNode("Неисправен блок питания.");
 
         DecisionNode ramOrDisk =
                 new ResultNode("Требуется замена ОЗУ или диска в зависимости от результатов проверки.");
@@ -113,7 +110,7 @@ public class ExpertSystem {
                                                 new QuestionNode("Наблюдается ли перегрев компонентов?",
                                                         overheat,
                                                         new QuestionNode("Проверка ОЗУ и диска проходит успешно?",
-                                                                psuFailure,
+                                                                psuFault,
                                                                 ramOrDisk)),
                                                 new QuestionNode("Появляется ли синий экран?",
                                                         bsod,
